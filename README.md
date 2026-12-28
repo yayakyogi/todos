@@ -60,6 +60,7 @@ todos/
 Requirements: [Docker](https://docs.docker.com/get-docker/) with Compose v2.
 
 ```bash
+cd /Users/yogi/Documents/Personal/Pythons/todos
 cp .env.example .env
 docker compose up --build
 ```
@@ -74,6 +75,9 @@ Then open:
 
 Code in `api/` and `web/` is mounted into the containers, so changes reload automatically.
 Stop with `Ctrl+C`, or with `docker compose down` if you ran it with `-d`.
+
+This is the recommended development setup. It starts PostgreSQL, the API and the web app
+together, and keeps the ports consistent (`web` 5173, API 8000 and PostgreSQL 5433).
 
 ## Common commands
 
@@ -91,6 +95,14 @@ and point `DATABASE_URL` at your database in `.env`. See [docs/docker.md](docs/d
 
 You can also run each project without Docker; see [api/README.md](api/README.md) and
 [web/README.md](web/README.md).
+
+If you run the API directly with Poetry, PostgreSQL must already be running and the
+database URL in `api/.env` must match it. The bundled Compose database is published on
+host port `5433`, not `5432`; see [api/README.md](api/README.md#running-the-api-with-poetry).
+
+If Uvicorn reports `Address already in use`, another process is using the API port. Find
+it with `lsof -nP -iTCP:8000 -sTCP:LISTEN`, stop that process if appropriate, or use another
+port with `poetry run uvicorn app.main:app --reload --port 8001`.
 
 ## Dependency updates
 

@@ -23,22 +23,68 @@ api/
 
 How these layers work together is explained in [docs/architecture.md](../docs/architecture.md#api).
 
-## Running without Docker
+## Running the API with Poetry
 
 Requirements: Python 3.14, [Poetry](https://python-poetry.org/) 2, and a PostgreSQL server.
 
+### Using the PostgreSQL container (recommended)
+
+Run these commands from the repository root first:
+
+```bash
+docker compose up -d db
+```
+
+Then, from `api/`, create or update `.env` so it uses the host port published by Compose:
+
+```env
+DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5433/todo
+TEST_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5433/todo_test
+```
+
+Install dependencies and start the API:
+
 ```bash
 cd api
-cp .env.example .env        # adjust DATABASE_URL if needed
+cp .env.example .env        # then set the URLs above
 poetry install
 poetry run uvicorn app.main:app --reload
 ```
 
 The API runs on http://localhost:8000, with interactive docs at http://localhost:8000/docs.
-The database in `DATABASE_URL` must exist; tables are created on startup.
+The database in `DATABASE_URL` must be reachable; tables are created on startup.
 
-To use the Postgres from Docker Compose instead of a local one, run `docker compose up db`
-from the repository root and set the host and port in `api/.env` to `localhost:5433`.
+### Using a local PostgreSQL server
+
+If PostgreSQL is installed and running locally on port `5432`, the values from
+`api/.env.example` can be used unchanged. Make sure the `todo` database exists before
+starting the API.
+
+### Port conflicts
+
+The API listens on port `8000` by default. If Uvicorn reports `Address already in use`,
+identify the process using that port:
+
+```bash
+lsof -nP -iTCP:8000 -sTCP:LISTEN
+```
+
+Stop the process only if it is safe to do so, or run the API on another port:
+
+```bash
+poetry run uvicorn app.main:app --reload --port 8001
+```
+
+When running the web app outside Docker too, point its Vite proxy at the new port:
+
+```bash
+cd web
+API_URL=http://localhost:8001 bun run dev
+```
+
+If startup fails with `connection refused` on port `5432`, PostgreSQL is not listening at
+the address in `api/.env`. Start PostgreSQL or change the URL to the Compose host port
+`5433` as shown above.
 
 ## Endpoints
 
