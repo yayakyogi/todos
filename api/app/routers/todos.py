@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import select
 
 from app.db import DbSession
@@ -21,8 +21,17 @@ def get_todo_or_404(todo_id: UUID, session: DbSession) -> Todo:
 
 
 @router.get("", response_model=list[TodoResponse])
-def list_todos(session: DbSession):
-    return session.scalars(select(Todo)).all()
+def list_todos(
+    session: DbSession, 
+    skip: int = Query(0, ge=0), 
+    limit: int = Query(10, ge=1, le=100)
+):
+
+    query = select(Todo).order_by(Todo.created_at).offset(skip).limit(limit)
+    # The generated SQL is conceptually:
+    # SELECT * FROM todo ORDER BY created_at OFFSET 0 LIMIT 10;
+
+    return session.scalars(query).all()
 
 
 @router.post("", response_model=TodoResponse, status_code=201)
