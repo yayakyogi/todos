@@ -27,7 +27,7 @@ def list_todos(
     limit: int = Query(10, ge=1, le=100)
 ):
 
-    query = select(Todo).order_by(Todo.created_at).offset(skip).limit(limit)
+    query = (select(Todo).order_by(Todo.created_at, Todo.id).offset(skip).limit(limit))
     # The generated SQL is conceptually:
     # SELECT * FROM todo ORDER BY created_at OFFSET 0 LIMIT 10;
 
