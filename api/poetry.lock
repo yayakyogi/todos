@@ -692,14 +692,14 @@ sqlcipher = ["sqlcipher3_binary"]
 
 [[package]]
 name = "sqlmodel"
-version = "0.0.53"
+version = "0.0.55"
 description = "SQLModel, SQL databases in Python, designed for simplicity, compatibility, and robustness."
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "sqlmodel-0.0.53-py3-none-any.whl", hash = "sha256:a04f43a408d028940c0943cd5a4d855c030e741878c18bb2e4ff7cffb3998de8"},
-    {file = "sqlmodel-0.0.53.tar.gz", hash = "sha256:9afccb5f4e4c11241198d20f6c9f5258ab06d159db20271c0f3c1da9dc9dd3af"},
+    {file = "sqlmodel-0.0.55-py3-none-any.whl", hash = "sha256:3073fa4b3faac53bb345b178b8cac50503d086dd1fa980cda5cae80aff91e6da"},
+    {file = "sqlmodel-0.0.55.tar.gz", hash = "sha256:5eafecda479470ac04aec1e7970005629d0d51735903a1669a2c823102d14ce9"},
 ]
 
 [package.dependencies]
@@ -805,4 +805,4 @@ standard = ["httptools (>=0.8.0)", "python-dotenv (>=0.13)", "pyyaml (>=5.1)", "
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "489ef6cc9ffdd5a9ae6178e15feb5f03084533b4406d9eb32505057248214d9d"
+content-hash = "e3d3e6a92020f329ca2ec0eec890b805a71f2d2719898b72ca4f27ac717c7c5b"
