@@ -68,6 +68,45 @@ def test_get_todo_invalid_id(client):
     assert response.status_code == 422
 
 
+# Pagination Test
+def test_list_todos_with_pagination(client):
+    client.post("/todos", json={"title": "Todo 1"})
+    client.post("/todos", json={"title": "Todo 2"})
+    client.post("/todos", json={"title": "Todo 3"})
+
+    response = client.get(
+        "/todos",
+        params={"skip": 1, "limit": 1},
+    )
+
+    assert response.status_code == 200
+    todos = response.json()
+
+    assert len(todos) == 1
+    assert todos[0]["title"] == "Todo 2"
+
+
+# Pagination with default value
+def test_list_todos_uses_default_pagination(client):
+    response = client.get("/todos")
+
+    assert response.status_code == 200
+    assert len(response.json()) <= 10
+
+
+# Invalid values from Query(10, ge=1, le=100)
+def test_list_todos_invalid_limit_at_least_one(client):
+    response = client.get("/todos", params={"limit": 0})
+
+    assert response.status_code == 422
+
+
+def test_list_todos_invalid_limit_cannot_exceed_100(client):
+    response = client.get("/todos", params={"limit": 101})
+
+    assert response.status_code == 422
+
+
 # ---------------------------------------------------------------------------
 # Update
 # ---------------------------------------------------------------------------

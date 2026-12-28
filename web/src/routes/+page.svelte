@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { createTodo, deleteTodo, listTodos, updateTodo, type Todo } from '#lib/api.ts';
+	import { createTodo, deleteTodo, listTodos, updateTodo, type Todo } from '#lib/api/todo.ts';
 
 	let todos = $state<Todo[]>([]);
 	let title = $state('');
