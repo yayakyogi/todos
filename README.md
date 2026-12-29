@@ -127,6 +127,7 @@ ARG POETRY_VERSION=2.4.1
 | [docs/architecture.md](docs/architecture.md) | How a request flows through the system and why it is built this way |
 | [docs/docker.md](docs/docker.md) | Compose files, dev vs prod, environment variables, troubleshooting |
 | [docs/testing.md](docs/testing.md) | How the API test suite works and how to add tests |
+| [docs/migrations.md](docs/migrations.md) | Alembic configuration and database migration workflow |
 | [api/README.md](api/README.md) | API layout, endpoints, configuration, adding a new model |
 | [web/README.md](web/README.md) | Web app layout, scripts, API client, SvelteKit 3 notes |
 # todos

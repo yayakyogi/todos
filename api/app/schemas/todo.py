@@ -11,6 +11,7 @@ class TodoCreate(BaseModel):
     title: str = Field(..., max_length=255)
     description: str | None = None
     due_date: date | None = None
+    todo_list_id: UUID | None = None
 
 
 class TodoUpdate(BaseModel):
@@ -33,7 +34,7 @@ class TodoResponse(BaseModel):
     completed_at: datetime | None
     created_at: datetime
     updated_at: datetime
+    todo_list_id: UUID | None
 
     # Allows building the response directly from an ORM object
     model_config = ConfigDict(from_attributes=True)
-

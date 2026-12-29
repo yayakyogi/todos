@@ -1,19 +1,10 @@
-from contextlib import asynccontextmanager
-
 from fastapi import FastAPI
 
-from app.db import create_db_and_tables
-from app.routers import todos
+from app.routers import todo_lists, todos
 
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    create_db_and_tables()
-    yield
-
-
-app = FastAPI(title="Todos", lifespan=lifespan)
+app = FastAPI(title="Todo List")
 app.include_router(todos.router)
+app.include_router(todo_lists.router)
 
 
 @app.get("/")
