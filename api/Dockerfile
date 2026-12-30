@@ -33,6 +33,8 @@ FROM base AS prod
 RUN poetry install --only main --no-cache
 
 COPY app ./app
+COPY alembic.ini ./
+COPY alembic ./alembic
 
 RUN useradd --create-home appuser
 USER appuser
