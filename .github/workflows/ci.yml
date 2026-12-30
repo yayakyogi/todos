@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.15"
+          python-version: "3.14"
       - run: pipx install "poetry==${POETRY_VERSION}"
       - run: poetry install
       - run: poetry run pytest
@@ -71,6 +71,8 @@ jobs:
         run: docker compose build
       - name: Start production-like stack
         run: docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait
+      - name: Apply database migrations
+        run: docker compose -f compose.yaml -f compose.prod.yaml run --rm api alembic upgrade head
       - name: Smoke test through nginx
         run: |
           curl -fsS http://localhost:8080/ > /dev/null
